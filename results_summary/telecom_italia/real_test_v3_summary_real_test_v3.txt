@@ -1,0 +1,16 @@
+data/telecom_italia.npz: 20 sources, pool 19876 discrepancies from 9938 sources, calibrated min-p threshold 0.0117
+pool self-check (leave-one-source-out): share of pool members rejected = 0.050
+
+Acceptance rate by generator (accept_test = proposed test, 8 criteria, calibrated min-p)
+           accept_test  accept_marginal  ACF_err  H_err  VT_err  PROF_err  discriminative  predictive  context_fid  precision  recall  authenticity
+generator                                                                                                                                          
+REAL-ctrl         0.40             1.00     0.75   0.20    0.05      0.90            0.90        1.00         0.90       0.80    1.00           1.0
+IID               0.00             1.00     0.00   0.10    0.93      0.30            0.02        0.00         0.87       0.20    0.03           1.0
+SEAS-IID          0.43             1.00     0.95   0.08    0.73      1.00            0.90        1.00         0.95       0.62    0.80           1.0
+SEAS-AR1          1.00             1.00     0.95   0.85    0.95      1.00            0.97        1.00         0.95       0.72    0.97           1.0
+SEAS-fGn          1.00             1.00     0.97   1.00    0.95      1.00            0.95        1.00         0.93       0.73    0.93           1.0
+RGAN              0.65             1.00     0.98   0.30    0.95      1.00            0.93        1.00         0.95       0.95    0.70           1.0
+TVAE              0.95             1.00     1.00   0.97    0.80      1.00            0.98        1.00         0.95       0.98    0.90           1.0
+DDPM              0.02             1.00     0.27   0.00    0.25      0.32            0.92        1.00         0.93       0.68    0.87           1.0
+DeepAR            1.00             1.00     0.98   0.97    1.00      1.00            0.95        1.00         0.95       0.98    0.95           1.0
+DGAN              0.25             0.93     0.90   0.17    0.48      0.22            0.17        0.95         0.42       0.07    0.50           1.0

@@ -1,0 +1,95 @@
+Known-truth BA of every test on all datasets
+                                   cesnet_institutions  cesnet_subnets  geant  abilene  telecom_italia
+proposed                                          0.94            0.94   0.91     0.55            0.59
+proposed[H_whittle]                               0.88            0.92   0.90     0.55            0.64
+proposed[H_wavelet]                               0.97            0.98   0.90     0.55            0.55
+proposed[H_dfa]                                   0.65            0.56   0.93     0.55            0.67
+proposed[alpha_k1]                                0.94            0.94   0.91     0.54            0.60
+proposed[alpha_k5]                                0.99            0.96   0.91     0.55            0.59
+marginal                                          0.42            0.50   0.56     0.55            0.50
+H only (consensus)                                1.00            0.98   0.78     0.50            0.55
+H only (Whittle)                                  1.00            1.00   0.82     0.51            0.62
+H only (wavelet)                                  0.95            0.90   0.82     0.57            0.48
+H only (DFA)                                      0.92            1.00   0.85     0.48            0.55
+ACF only                                          0.64            0.83   0.76     0.52            0.64
+MMD (32 intervals)                                0.43            0.52   0.48     0.52            0.50
+multi-scale MMD                                   0.45            0.51   0.55     0.62            0.50
+C2ST (LR)                                         0.71            0.67   0.57     0.75            0.73
+C2ST (GB)                                         0.73            0.73   0.60     0.68            0.50
+discriminative                                    0.84            0.80   0.50     0.82            0.72
+predictive                                        0.76            0.73   0.91     0.86            0.75
+context_fid                                       0.50            0.54   0.50     0.52            0.50
+precision                                         0.62            0.59   0.62     0.70            0.70
+recall                                            0.80            0.78   0.65     0.74            0.79
+authenticity                                      0.50            0.50   0.50     0.50            0.50
+proposed (same pool as published)                 0.90            1.00   0.94     0.55            0.62
+
+reject[proposed]: Spearman with share downstream-inadequate over generators x datasets = 0.65 (p = 6.07e-08, n = 56)
+reject[marginal]: Spearman with share downstream-inadequate over generators x datasets = 0.68 (p = 9.16e-09, n = 56)
+reject[H only (Whittle)]: Spearman with share downstream-inadequate over generators x datasets = 0.39 (p = 0.00273, n = 56)
+reject[multi-scale MMD]: Spearman with share downstream-inadequate over generators x datasets = 0.72 (p = 3.45e-10, n = 56)
+reject[C2ST (GB)]: Spearman with share downstream-inadequate over generators x datasets = 0.72 (p = 5.76e-10, n = 56)
+reject[predictive]: Spearman with share downstream-inadequate over generators x datasets = 0.61 (p = 7.85e-07, n = 56)
+reject[discriminative]: Spearman with share downstream-inadequate over generators x datasets = 0.26 (p = 0.0536, n = 56)
+reject[recall]: Spearman with share downstream-inadequate over generators x datasets = 0.60 (p = 1.13e-06, n = 56)
+reject[proposed]: Spearman with mean QoS error relative to the real control over generators x datasets = 0.53 (p = 5.75e-05, n = 51)
+reject[marginal]: Spearman with mean QoS error relative to the real control over generators x datasets = 0.76 (p = 6.77e-11, n = 51)
+reject[H only (Whittle)]: Spearman with mean QoS error relative to the real control over generators x datasets = 0.12 (p = 0.393, n = 51)
+reject[multi-scale MMD]: Spearman with mean QoS error relative to the real control over generators x datasets = 0.77 (p = 5.52e-11, n = 51)
+reject[C2ST (GB)]: Spearman with mean QoS error relative to the real control over generators x datasets = 0.70 (p = 8.77e-09, n = 51)
+reject[predictive]: Spearman with mean QoS error relative to the real control over generators x datasets = 0.68 (p = 3.14e-08, n = 51)
+reject[discriminative]: Spearman with mean QoS error relative to the real control over generators x datasets = 0.51 (p = 0.000131, n = 51)
+reject[recall]: Spearman with mean QoS error relative to the real control over generators x datasets = 0.68 (p = 3.69e-08, n = 51)
+
+Benchmark (type I and mean power over defects), all tests
+                            cesnet_institutions            cesnet_subnets             geant            abilene            telecom_italia           
+                                         type_I mean_power         type_I mean_power type_I mean_power  type_I mean_power         type_I mean_power
+Holm8                                     0.019      0.438          0.013      0.422  0.018      0.287   0.029      0.332          0.030      0.398
+H_err                                     0.045      0.254          0.059      0.240  0.047      0.189   0.043      0.210          0.044      0.191
+H_whittle_err                             0.046      0.222          0.042      0.197  0.048      0.176   0.060      0.197          0.051      0.164
+H_wavelet_err                             0.054      0.247          0.044      0.234  0.053      0.181   0.041      0.201          0.044      0.176
+H_dfa_err                                 0.049      0.214          0.058      0.213  0.048      0.171   0.054      0.192          0.057      0.170
+ACF_err                                   0.041      0.371          0.043      0.371  0.049      0.164   0.055      0.220          0.050      0.184
+MSMMD                                     0.016      0.014          0.012      0.021  0.016      0.028   0.015      0.025          0.014      0.085
+MMD_win                                   0.049      0.039          0.048      0.052  0.048      0.037   0.048      0.046          0.047      0.128
+C2ST_LR                                   0.042      0.168          0.044      0.180  0.036      0.062   0.038      0.056          0.039      0.213
+C2ST_GB                                   0.045      0.199          0.036      0.182  0.048      0.077   0.041      0.063          0.000      0.000
+Holm8_H_whittle                           0.019      0.411          0.016      0.394  0.021      0.267   0.029      0.304          0.028      0.369
+Holm8_H_wavelet                           0.020      0.441          0.015      0.426  0.020      0.277   0.029      0.332          0.028      0.374
+Holm8_H_dfa                               0.018      0.412          0.020      0.405  0.018      0.273   0.026      0.309          0.028      0.375
+Holm8_alpha_k1                            0.019      0.444          0.016      0.424  0.019      0.301   0.026      0.340          0.029      0.404
+Holm8_alpha_k5                            0.018      0.417          0.018      0.402  0.019      0.270   0.027      0.312          0.031      0.378
+Holm8_n39                                 0.000      0.000          0.000      0.000  0.000      0.000   0.000      0.000          0.000      0.000
+discriminative                            0.033      0.137          0.042      0.137  0.025      0.076   0.050      0.086          0.017      0.125
+predictive                                0.042      0.243          0.050      0.239  0.050      0.149   0.033      0.217          0.033      0.246
+context_fid                               0.029      0.057          0.033      0.092  0.033      0.033   0.058      0.042          0.050      0.151
+precision                                 0.029      0.108          0.050      0.128  0.050      0.119   0.042      0.036          0.042      0.158
+recall                                    0.046      0.231          0.033      0.192  0.108      0.151   0.042      0.133          0.033      0.156
+authenticity                              0.029      0.087          0.025      0.103  0.050      0.089   0.083      0.129          0.058      0.097
+proposed_equal39_calibrated               0.000      0.000          0.000      0.000  0.000      0.000   0.000      0.000          0.000      0.000
+
+AUC of each test for downstream inadequacy
+dataset                            abilene  cesnet_institutions  cesnet_subnets  geant  telecom_italia
+ACF only                              0.63                 0.88            0.86   0.58            0.85
+C2ST (GB)                             0.60                 0.84            0.91   0.54            0.50
+C2ST (LR)                             0.56                 0.82            0.89   0.54            0.93
+H only (DFA)                          0.59                 0.72            0.73   0.56            0.67
+H only (Whittle)                      0.57                 0.72            0.71   0.54            0.68
+H only (consensus)                    0.60                 0.71            0.74   0.57            0.63
+H only (wavelet)                      0.64                 0.66            0.76   0.58            0.58
+MMD (32 intervals)                    0.65                 0.90            0.91   0.54            0.92
+authenticity                          0.53                 0.44            0.41   0.51            0.51
+context_fid                           0.51                 0.78            0.77   0.63            0.78
+discriminative                        0.57                 0.74            0.83   0.57            0.93
+marginal                              0.66                 0.78            0.78   0.60            0.71
+multi-scale MMD                       0.61                 0.89            0.91   0.55            0.92
+precision                             0.57                 0.80            0.80   0.63            0.83
+predictive                            0.50                 0.68            0.76   0.63            0.95
+proposed                              0.78                 0.81            0.91   0.65            0.86
+proposed (same pool as published)     0.78                 0.83            0.82   0.65            0.85
+proposed[H_dfa]                       0.78                 0.84            0.90   0.65            0.91
+proposed[H_wavelet]                   0.78                 0.78            0.88   0.67            0.84
+proposed[H_whittle]                   0.78                 0.77            0.88   0.66            0.90
+proposed[alpha_k1]                    0.78                 0.80            0.90   0.65            0.86
+proposed[alpha_k5]                    0.81                 0.83            0.92   0.65            0.86
+recall                                0.68                 0.71            0.81   0.54            0.86

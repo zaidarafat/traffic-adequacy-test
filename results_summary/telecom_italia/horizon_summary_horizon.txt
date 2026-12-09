@@ -1,0 +1,12 @@
+            H  slope_mean  slope_backlog  rse_backlog_1w  rse_backlog_longest
+count  20.000      20.000         20.000          20.000               20.000
+mean    1.188      -0.300         -0.342           0.613                0.530
+std     0.077       0.114          0.165           0.334                0.378
+min     1.038      -0.442         -0.597           0.279                0.116
+10%     1.082      -0.424         -0.554           0.314                0.152
+50%     1.190      -0.312         -0.355           0.478                0.456
+90%     1.275      -0.190         -0.088           1.120                1.084
+max     1.356      -0.014         -0.063           1.298                1.391
+
+median implied h from backlog slope: 0.645; from mean-load slope: 0.688
+short-memory slope would be -0.5; median H - 1 = 0.190

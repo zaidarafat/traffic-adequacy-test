@@ -1,0 +1,101 @@
+telecom_italia: pool 9938 sources / 19876 members; candidates 620; DGAN-long generated 10 of the test sources
+
+Acceptance rates, BA and calibration of every test (same pooled LOSO null, calibrated rule)
+                                   REAL-ctrl    IID  SEAS-IID  SEAS-AR1  SEAS-fGn   RGAN   TVAE   DDPM  DeepAR   DGAN  DGAN-long  DGAN-long, own     BA  threshold  pool_self_rejection  pool_size
+proposed                                0.40  0.000     0.433     1.000     1.000  0.650  0.950  0.017   1.000  0.250      0.400           0.333  0.592      0.012                0.050    19874.0
+proposed[H_whittle]                     0.55  0.000     0.533     0.850     1.000  0.733  0.950  0.517   1.000  0.633      0.400           0.333  0.642      0.012                0.050    19876.0
+proposed[H_wavelet]                     0.35  0.000     0.517     1.000     0.967  0.467  0.950  0.000   0.983  0.167      0.400           0.333  0.546      0.011                0.050    19874.0
+proposed[H_dfa]                         0.65  0.000     0.633     1.000     1.000  0.767  0.950  0.350   1.000  0.617      0.400           0.333  0.667      0.012                0.050    19874.0
+proposed[alpha_k1]                      0.40  0.000     0.417     1.000     1.000  0.667  0.950  0.017   1.000  0.250      0.467           0.433  0.596      0.012                0.050    19874.0
+proposed[alpha_k5]                      0.40  0.000     0.433     1.000     1.000  0.633  0.967  0.017   1.000  0.250      0.417           0.333  0.592      0.012                0.050    19874.0
+marginal                                1.00  1.000     1.000     1.000     1.000  1.000  1.000  1.000   1.000  0.600      0.333           0.367  0.500      0.044                0.050    19876.0
+H only (consensus)                      0.20  0.100     0.083     0.850     1.000  0.300  0.967  0.000   0.967  0.167      0.733           0.800  0.554      0.050                0.050    19874.0
+H only (Whittle)                        0.35  0.100     0.100     0.583     0.933  0.533  0.950  0.300   0.983  0.433      0.650           0.700  0.625      0.050                0.050    19876.0
+H only (wavelet)                        0.15  0.200     0.167     0.917     0.883  0.200  0.917  0.000   0.950  0.083      0.767           0.833  0.483      0.050                0.050    19874.0
+H only (DFA)                            0.30  0.217     0.200     0.817     1.000  0.683  0.933  0.067   0.983  0.450      0.850           0.900  0.546      0.050                0.050    19874.0
+ACF only                                0.75  0.000     0.950     0.950     0.967  0.983  1.000  0.267   0.983  0.900      0.917           0.933  0.638      0.050                0.050    19876.0
+MMD (32 intervals)                      1.00  1.000     1.000     1.000     1.000  1.000  1.000  1.000   1.000  0.500      0.433           0.467  0.500      0.050                0.050    19876.0
+multi-scale MMD                         1.00  1.000     1.000     1.000     1.000  1.000  1.000  1.000   1.000  0.567      0.467           0.533  0.500      0.046                0.050    19876.0
+C2ST (LR)                               1.00  0.067     1.000     1.000     1.000  0.950  1.000  1.000   1.000  0.583      0.400           0.300  0.733      0.054                0.041    19876.0
+C2ST (GB)                               1.00  1.000     1.000     1.000     1.000  1.000  1.000  1.000   1.000  1.000      1.000           1.000  0.500      0.000                0.000    19876.0
+discriminative                          0.90  0.017     0.900     0.967     0.933  0.933  0.967  0.917   0.950  0.167      0.067           0.033  0.721      0.050                0.050      200.0
+predictive                              1.00  0.000     1.000     1.000     1.000  1.000  1.000  1.000   1.000  0.950      0.500           0.500  0.750      0.045                0.050      200.0
+context_fid                             0.90  0.867     0.950     0.933     0.933  0.950  0.950  0.933   0.950  0.417      0.667           0.733  0.496      0.050                0.050      200.0
+precision                               0.80  0.200     0.617     0.717     0.733  0.933  0.983  0.683   0.983  0.067      0.033           0.000  0.696      0.050                0.050      200.0
+recall                                  1.00  0.033     0.800     0.967     0.917  0.700  0.900  0.850   0.950  0.500      0.283           0.233  0.792      0.050                0.050      200.0
+authenticity                            1.00  1.000     1.000     1.000     1.000  1.000  1.000  1.000   1.000  1.000      1.000           1.000  0.500      0.045                0.045      200.0
+proposed (same pool as published)       0.55  0.000     0.617     1.000     1.000  0.683  0.900  0.000   0.933  0.050      0.117           0.100  0.621      0.010                0.040      200.0
+
+Exchangeability diagnostics (pool members against the pool without their source)
+           pool_share_p<=0.05  pool_share_p<=0.10  far_median  near_median  KS_far_near_p  REALctrl_share_p<=0.05
+KS                       0.05                 0.1       0.089        0.071            0.0                    0.00
+W1                       0.05                 0.1       0.167        0.129            0.0                    0.00
+ACF_err                  0.05                 0.1       0.043        0.037            0.0                    0.25
+H_err                    0.05                 0.1         NaN        0.091            NaN                    0.80
+alpha_err                0.05                 0.1       0.241        0.226            0.0                    0.20
+MMD_win                  0.05                 0.1       0.006        0.004            0.0                    0.00
+VT_err                   0.05                 0.1       0.973        0.733            0.0                    0.95
+PROF_err                 0.05                 0.1       0.117        0.100            0.0                    0.10
+
+Estimates on the real reference periods
+                 median    IQR
+est_H_dfa         0.891  0.148
+est_H_wavelet     0.917  0.152
+est_H_whittle     0.916  0.148
+est_alpha_k1      8.196  5.192
+est_alpha_k5      8.760  4.320
+est_H_consensus   0.903  0.131
+est_alpha_k2      8.541  4.866
+
+Spearman correlation of H estimators
+                 est_H_dfa  est_H_wavelet  est_H_whittle  est_H_consensus
+est_H_dfa             1.00           0.58           0.86             0.88
+est_H_wavelet         0.58           1.00           0.62             0.89
+est_H_whittle         0.86           0.62           1.00             0.83
+est_H_consensus       0.88           0.89           0.83             1.00
+
+Spearman correlation of Hill estimates (top 1, 2, 5 %)
+              est_alpha_k1  est_alpha_k2  est_alpha_k5
+est_alpha_k1          1.00          0.88          0.68
+est_alpha_k2          0.88          1.00          0.87
+est_alpha_k5          0.68          0.87          1.00
+
+Downstream (QoS) experiment: 95 % quantile of D over the pool = 2.413
+generator  median_D  share_downstream_inadequate  reject[proposed]  reject[marginal]  reject[H only (Whittle)]  reject[multi-scale MMD]  reject[C2ST (GB)]  reject[predictive]  reject[discriminative]  reject[recall]  mean_D  dD_vs_ctrl  dD_lo  dD_hi
+REAL-ctrl     0.991                        0.050             0.600             0.000                     0.650                    0.000                0.0                0.00                   0.100           0.000   1.194       0.000  0.000  0.000
+      IID     3.038                        0.800             1.000             0.000                     0.900                    0.000                0.0                1.00                   0.983           0.967   2.810       1.616  1.087  2.066
+ SEAS-IID     0.248                        0.000             0.567             0.000                     0.900                    0.000                0.0                0.00                   0.100           0.200   0.431      -0.763 -1.062 -0.441
+ SEAS-AR1     0.368                        0.000             0.000             0.000                     0.417                    0.000                0.0                0.00                   0.033           0.033   0.601      -0.593 -0.869 -0.319
+ SEAS-fGn     0.465                        0.000             0.000             0.000                     0.067                    0.000                0.0                0.00                   0.067           0.083   0.636      -0.558 -0.756 -0.370
+     RGAN     0.216                        0.000             0.350             0.000                     0.467                    0.000                0.0                0.00                   0.067           0.300   0.394      -0.801 -1.089 -0.509
+     TVAE     0.243                        0.000             0.050             0.000                     0.050                    0.000                0.0                0.00                   0.033           0.100   0.409      -0.785 -1.105 -0.442
+     DDPM     0.345                        0.000             0.983             0.000                     0.700                    0.000                0.0                0.00                   0.083           0.150   0.582      -0.612 -0.910 -0.309
+   DeepAR     0.180                        0.000             0.000             0.000                     0.017                    0.000                0.0                0.00                   0.050           0.050   0.309      -0.885 -1.190 -0.563
+     DGAN     1.537                        0.350             0.750             0.400                     0.567                    0.433                0.0                0.05                   0.833           0.500   2.044       0.850  0.407  1.307
+DGAN-long     3.402                        0.633             0.600             0.667                     0.350                    0.533                0.0                0.50                   0.933           0.717   3.768       2.574  1.820  3.450
+
+Per-candidate association of each test with downstream inadequacy
+                                   AUC(1-minp -> downstream inadequate)  Spearman(1-minp, D)  median D | rejected  median D | accepted  P(inadequate | rejected)  P(inadequate | accepted)
+proposed                                                          0.865                0.472                1.239                0.303                     0.356                     0.034
+proposed[H_whittle]                                               0.902                0.512                1.766                0.320                     0.415                     0.049
+proposed[H_wavelet]                                               0.844                0.450                1.162                0.304                     0.336                     0.036
+proposed[H_dfa]                                                   0.909                0.536                1.851                0.320                     0.426                     0.050
+proposed[alpha_k1]                                                0.864                0.458                1.253                0.305                     0.361                     0.034
+proposed[alpha_k5]                                                0.864                0.498                1.266                0.303                     0.357                     0.034
+marginal                                                          0.710                0.495                3.753                0.379                     0.734                     0.110
+H only (consensus)                                                0.627                0.186                0.680                0.351                     0.242                     0.108
+H only (Whittle)                                                  0.678                0.229                0.834                0.351                     0.269                     0.097
+H only (wavelet)                                                  0.583                0.157                0.646                0.365                     0.218                     0.130
+H only (DFA)                                                      0.674                0.220                0.657                0.398                     0.244                     0.130
+ACF only                                                          0.849                0.631                2.037                0.339                     0.408                     0.112
+MMD (32 intervals)                                                0.916                0.692                3.502                0.379                     0.719                     0.112
+multi-scale MMD                                                   0.920                0.689                3.502                0.386                     0.759                     0.114
+C2ST (LR)                                                         0.929                0.559                3.038                0.327                     0.658                     0.058
+C2ST (GB)                                                         0.500                  NaN                  NaN                0.481                       NaN                     0.174
+discriminative                                                    0.933                0.618                2.530                0.285                     0.544                     0.007
+predictive                                                        0.947                0.678                3.236                0.340                     0.849                     0.055
+context_fid                                                       0.783                0.628                2.242                0.359                     0.472                     0.124
+precision                                                         0.833                0.402                1.354                0.291                     0.381                     0.038
+recall                                                            0.856                0.361                2.197                0.319                     0.484                     0.041
+authenticity                                                      0.508                0.096                  NaN                0.481                       NaN                     0.174
+proposed (same pool as published)                                 0.848                0.525                1.515                0.268                     0.368                     0.003

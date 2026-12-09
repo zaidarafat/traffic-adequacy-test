@@ -1,0 +1,67 @@
+Type I error (detection rate at severity 0; nominal 0.05)
+Q6                0.050
+Q7                0.049
+Q8                0.050
+Holm7             0.030
+Holm8             0.030
+Qmarg             0.021
+KS                0.046
+W1                0.044
+ACF_err           0.050
+H_err             0.044
+alpha_err         0.056
+MMD_win           0.047
+VT_err            0.051
+PROF_err          0.048
+discriminative    0.017
+predictive        0.033
+context_fid       0.050
+precision         0.042
+recall            0.033
+authenticity      0.058
+
+Mean detection power over severities 0.1-1, by defect
+            Q6    Q7    Q8  Holm7  Holm8  Qmarg    KS    W1  ACF_err  H_err  alpha_err  MMD_win  VT_err  PROF_err  discriminative  predictive  context_fid  precision  recall  authenticity
+defect                                                                                                                                                                                     
+flatten   0.59  0.58  0.57   0.50   0.50   0.57  0.65  0.39     0.47   0.05       0.17     0.60    0.04      0.49            0.67        0.66         0.68       0.60    0.86          0.01
+level     0.24  0.24  0.24   0.13   0.13   0.23  0.30  0.29     0.05   0.05       0.06     0.24    0.04      0.25            0.07        0.16         0.14       0.14    0.16          0.09
+memorise  0.06  0.10  0.09   0.09   0.09   0.03  0.05  0.06     0.08   0.08       0.06     0.06    0.14      0.05            0.06        0.01         0.00       0.02    0.03          0.33
+memory    0.49  0.49  0.47   0.47   0.47   0.00  0.00  0.00     0.40   0.62       0.11     0.00    0.18      0.00            0.04        0.44         0.17       0.22    0.03          0.00
+phase     0.04  0.04  0.46   0.03   0.42   0.03  0.05  0.05     0.05   0.05       0.05     0.04    0.06      0.67            0.04        0.06         0.04       0.04    0.02          0.02
+smooth    0.14  0.21  0.20   0.23   0.23   0.01  0.02  0.02     0.10   0.06       0.29     0.01    0.25      0.01            0.01        0.03         0.01       0.01    0.04          0.24
+tail      0.92  0.92  0.91   0.91   0.91   0.04  0.07  0.05     0.08   0.06       0.95     0.05    0.06      0.05            0.04        0.07         0.02       0.02    0.08          0.07
+whiten    0.44  0.44  0.42   0.44   0.44   0.00  0.01  0.01     0.26   0.57       0.07     0.02    0.16      0.02            0.07        0.54         0.14       0.20    0.02          0.01
+
+Power at severity 0.3
+            Q6    Q7    Q8  Holm7  Holm8  Qmarg    KS    W1  ACF_err  H_err  alpha_err  MMD_win  VT_err  PROF_err  discriminative  predictive  context_fid  precision  recall  authenticity
+defect                                                                                                                                                                                     
+flatten   0.44  0.43  0.42   0.25   0.25   0.44  0.62  0.10     0.20   0.04       0.15     0.48    0.04      0.22            0.73        0.80         0.73       0.40    0.93          0.00
+level     0.16  0.14  0.14   0.06   0.06   0.11  0.15  0.16     0.04   0.08       0.06     0.13    0.06      0.14            0.00        0.07         0.00       0.07    0.00          0.13
+memorise  0.05  0.08  0.07   0.08   0.08   0.02  0.04  0.04     0.08   0.09       0.06     0.04    0.16      0.04            0.13        0.00         0.00       0.00    0.00          0.20
+memory    0.24  0.24  0.20   0.22   0.22   0.00  0.00  0.00     0.34   0.48       0.09     0.00    0.02      0.00            0.00        0.20         0.20       0.13    0.00          0.00
+phase     0.04  0.04  0.16   0.04   0.17   0.02  0.04  0.04     0.05   0.06       0.06     0.03    0.07      0.63            0.07        0.07         0.07       0.07    0.00          0.07
+smooth    0.06  0.07  0.06   0.08   0.08   0.02  0.02  0.02     0.06   0.04       0.12     0.02    0.09      0.02            0.07        0.00         0.00       0.00    0.00          0.07
+tail      1.00  1.00  1.00   1.00   1.00   0.03  0.06  0.06     0.07   0.05       1.00     0.08    0.06      0.04            0.07        0.13         0.07       0.00    0.07          0.13
+whiten    0.17  0.16  0.14   0.18   0.18   0.00  0.03  0.02     0.12   0.44       0.06     0.04    0.02      0.04            0.07        0.33         0.13       0.20    0.00          0.00
+
+Mean power over all defects and severities > 0
+Q6                0.365
+Q7                0.377
+Q8                0.422
+Holm7             0.349
+Holm8             0.398
+Qmarg             0.114
+KS                0.143
+W1                0.108
+ACF_err           0.184
+H_err             0.191
+alpha_err         0.220
+MMD_win           0.128
+VT_err            0.115
+PROF_err          0.191
+discriminative    0.125
+predictive        0.246
+context_fid       0.151
+precision         0.158
+recall            0.156
+authenticity      0.097
