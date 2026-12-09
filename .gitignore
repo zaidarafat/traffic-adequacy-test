@@ -1,0 +1,10 @@
+data/
+results/
+logs/
+tszoo_data/
+third_party/
+__pycache__/
+*.pyc
+*.pt
+*.npz
+.ipynb_checkpoints/

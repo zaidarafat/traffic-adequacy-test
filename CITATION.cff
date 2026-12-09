@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Calibrated Adequacy Testing of Synthetic Aggregated Traffic Volume Series under Long-Range Dependence"
+authors:
+  - family-names: Arafat
+    given-names: Zaid
+    orcid: "https://orcid.org/0009-0001-0886-5370"
+    affiliation: "University of Kerbala"
+  - family-names: Ronkin
+    given-names: Mikhail
+    orcid: "https://orcid.org/0000-0001-5522-988X"
+    affiliation: "Ural Federal University"
+license: MIT
+repository-code: "https://github.com/zaidarafat/traffic-adequacy-test"
+date-released: 2026-12-09

@@ -1,0 +1,12 @@
+numpy
+scipy
+pandas
+matplotlib
+PyWavelets
+scikit-learn
+torch
+cesnet-tszoo
+ipython
+tables
+einops
+category_encoders
