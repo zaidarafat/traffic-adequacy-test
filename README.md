@@ -8,7 +8,7 @@ Code for the paper
 The repository contains the adequacy criteria, the calibrated test, the defect-injection benchmark,
 the evaluation-horizon check, all generators (classical, neural and the published DoppelGANger and
 Diffusion-TS implementations), the comparison with published evaluation metrics, and the scripts
-that export the five public datasets, and the analyses added in the revision (strong baselines, downstream
+that export the six public datasets, and the analyses added in the revision (strong baselines, downstream
 queueing experiment over many sources, estimator sensitivity, Proposition 1 on non-stationary series, and
 DoppelGANger with the settings of its paper).
 
@@ -26,6 +26,7 @@ DoppelGANger with the settings of its paper).
 | `00_check_env.py` | checks packages and GPU | |
 | `01_get_data.py` | CESNET-TimeSeries24 institutions (development data and pool) | Sec. 4.1 |
 | `14_get_confirmation.py` | CESNET subnets, GEANT, Abilene, Telecom Italia (confirmation data) | Sec. 4.1 |
+| `22_get_ilager.py` | network traffic of data-center hosts (Ilager et al., UCC 2023; confirmation data) | Sec. 4.1, Suppl. S1.4 |
 | `02_generate.py`, `15_published_generators.py` | train all generators, 3 synthetic series per source | Sec. 4.2 |
 | `20_dgan_long.py` | DoppelGANger with the settings of its paper and whole-horizon generation (DGAN-long) | Sec. 4.2, Table 9 |
 | `06_defect_benchmark.py` | defect-injection benchmark (Table 5, Fig. 5) | Sec. 5.1 |
@@ -81,6 +82,12 @@ Confirmation data (methods frozen; `DATASET` = `cesnet_subnets`, `geant`, `abile
     python 06_defect_benchmark.py --data data/DATASET.npz --mode full --published 5
     python 13_horizon_check.py data/DATASET.npz
 
+Data-center hosts (added 15 Dec 2026, same frozen pipeline; `run_ilager_hosts.bat`; needs
+`dataset1_combined.csv` from Zenodo, doi 10.5281/zenodo.10069401):
+
+    python 22_get_ilager.py --csv path/to/dataset1_combined.csv
+    then the confirmation and revision steps above with DATASET = ilager_hosts
+
 Revision analyses (every dataset; `run_revision.bat`, `run_revision_2.bat`):
 
     python 20_dgan_long.py --data data/DATASET.npz
@@ -102,7 +109,8 @@ skipped.
 All datasets are public and are downloaded with the [CESNET TS-Zoo](https://github.com/CESNET/cesnet-tszoo)
 library: CESNET-TimeSeries24 (Koumar et al., *Sci. Data*, 2025), GEANT (Uhlig et al., *CCR*, 2006),
 Abilene (Zhang et al., *SIGMETRICS*, 2003) and the Telecom Italia Big Data Challenge, Milan
-(Barlacchi et al., *Sci. Data*, 2015). The data are not redistributed here.
+(Barlacchi et al., *Sci. Data*, 2015). The data-center host records (Ilager et al., *UCC*, 2023) are
+downloaded from Zenodo (doi 10.5281/zenodo.10069401). The data are not redistributed here.
 
 ## Licence
 
