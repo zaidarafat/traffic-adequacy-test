@@ -1,0 +1,29 @@
+geant: 20 test sources, 100 pool sources for the natural ratio; pool ratio far/near, median {'ridge': 1.037, 'gbt': 1.091}, 95 % quantile {'ridge': 8.099, 'gbt': 9.272}
+
+Per generator (U = error when trained on the candidate / error when trained on the near real block)
+           median_U_ridge  median_U_gbt  inadequate_ridge  inadequate_gbt  inadequate  test_reject
+generator                                                                                         
+REAL-ctrl           0.972         0.766             0.000           0.000       0.000        0.150
+IID                 3.978         2.511             0.217           0.117       0.217        0.967
+SEAS-IID            3.147         2.280             0.233           0.050       0.233        0.967
+SEAS-AR1            1.856         1.573             0.100           0.017       0.117        0.200
+SEAS-fGn            1.552         1.596             0.133           0.033       0.133        0.217
+RGAN                0.977         1.209             0.000           0.017       0.017        0.183
+TVAE                0.931         1.006             0.050           0.050       0.100        0.250
+DDPM                0.795         1.572             0.000           0.167       0.167        0.917
+DeepAR              0.999         1.051             0.000           0.000       0.000        0.217
+DGAN                1.185         1.282             0.000           0.067       0.067        0.350
+DGAN-long           1.757         5.247             0.000           0.350       0.350        0.983
+
+AUC of each test for training inadequacy (either model)
+                  AUC
+proposed        0.767
+marginal        0.847
+discriminative  0.866
+predictive      0.867
+context_fid     0.673
+precision       0.667
+recall          0.809
+authenticity    0.502
+
+P(inadequate | rejected by the test) = 0.248, P(inadequate | accepted) = 0.017
