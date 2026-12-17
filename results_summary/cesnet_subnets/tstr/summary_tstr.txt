@@ -1,0 +1,29 @@
+cesnet_subnets: 20 test sources, 100 pool sources for the natural ratio; pool ratio far/near, median {'ridge': 1.008, 'gbt': 1.018}, 95 % quantile {'ridge': 1.038, 'gbt': 1.076}
+
+Per generator (U = error when trained on the candidate / error when trained on the near real block)
+           median_U_ridge  median_U_gbt  inadequate_ridge  inadequate_gbt  inadequate  test_reject
+generator                                                                                         
+REAL-ctrl           1.002         1.050             0.000           0.250       0.250        0.000
+IID                 1.660         1.731             1.000           1.000       1.000        0.883
+SEAS-IID            1.049         1.133             0.700           0.933       0.950        0.883
+SEAS-AR1            1.089         1.161             1.000           1.000       1.000        0.133
+SEAS-fGn            1.005         1.028             0.033           0.067       0.083        0.000
+RGAN                1.044         1.048             0.633           0.100       0.667        0.000
+TVAE                0.996         0.991             0.000           0.033       0.033        0.000
+DDPM                1.108         1.100             0.900           0.717       0.900        0.900
+DeepAR              0.999         1.005             0.017           0.033       0.050        0.000
+DGAN                1.378         1.456             1.000           0.950       1.000        0.950
+DGAN-long           1.471         3.773             1.000           1.000       1.000        0.917
+
+AUC of each test for training inadequacy (either model)
+                  AUC
+proposed        0.930
+marginal        0.707
+discriminative  0.854
+predictive      0.696
+context_fid     0.691
+precision       0.735
+recall          0.766
+authenticity    0.432
+
+P(inadequate | rejected by the test) = 0.982, P(inadequate | accepted) = 0.385
