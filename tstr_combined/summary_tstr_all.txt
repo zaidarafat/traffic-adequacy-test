@@ -1,0 +1,45 @@
+Share of training-inadequate series by generator and dataset
+dataset       abilene  cesnet_institutions  cesnet_subnets  geant  ilager_hosts  telecom_italia
+generator                                                                                      
+DDPM             0.67                 0.88            0.90   0.17          0.02            1.00
+DGAN             0.73                 1.00            1.00   0.07          0.02            1.00
+DGAN-long        1.00                 1.00            1.00   0.35          0.90            1.00
+DeepAR           0.13                 0.02            0.05   0.00          0.00            0.17
+Diffusion-TS      NaN                 0.27             NaN    NaN           NaN             NaN
+IID              1.00                 1.00            1.00   0.22          1.00            1.00
+REAL-ctrl        0.10                 0.05            0.25   0.00          0.00            0.55
+RGAN             0.62                 0.75            0.67   0.02          0.00            0.83
+SEAS-AR1         0.68                 1.00            1.00   0.12          0.18            0.98
+SEAS-IID         1.00                 0.95            0.95   0.23          0.90            0.70
+SEAS-fGn         0.75                 0.00            0.08   0.13          0.03            0.68
+TVAE             0.18                 0.00            0.03   0.10          0.00            0.03
+
+Rejection rate of the proposed test
+dataset       abilene  cesnet_institutions  cesnet_subnets  geant  ilager_hosts  telecom_italia
+generator                                                                                      
+DDPM             0.75                 0.78            0.90   0.92          0.87            0.98
+DGAN             0.77                 1.00            0.95   0.35          0.43            0.75
+DGAN-long        0.98                 0.93            0.92   0.98          1.00            0.60
+DeepAR           0.08                 0.07            0.00   0.22          0.08            0.00
+Diffusion-TS      NaN                 0.42             NaN    NaN           NaN             NaN
+IID              0.10                 0.90            0.88   0.97          0.85            1.00
+REAL-ctrl        0.00                 0.00            0.00   0.15          0.00            0.60
+RGAN             0.23                 0.22            0.00   0.18          0.00            0.35
+SEAS-AR1         0.07                 0.03            0.13   0.20          0.02            0.00
+SEAS-IID         0.08                 0.87            0.88   0.97          0.82            0.57
+SEAS-fGn         0.08                 0.00            0.00   0.22          0.02            0.00
+TVAE             0.10                 0.17            0.00   0.25          0.00            0.05
+
+AUC for training inadequacy
+dataset         abilene  cesnet_institutions  cesnet_subnets  geant  ilager_hosts  telecom_italia
+test                                                                                             
+authenticity       0.51                 0.45            0.43   0.50          0.54            0.50
+context_fid        0.66                 0.74            0.69   0.67          0.77            0.68
+discriminative     0.88                 0.86            0.85   0.87          0.86            0.72
+marginal           0.72                 0.61            0.71   0.85          0.51            0.66
+precision          0.72                 0.75            0.74   0.67          0.54            0.79
+predictive         0.79                 0.73            0.70   0.87          0.93            0.64
+proposed           0.72                 0.89            0.93   0.77          0.86            0.82
+recall             0.73                 0.80            0.77   0.81          0.93            0.61
+
+Spearman correlation over generators x datasets (without REAL-ctrl), test rejection rate vs share training-inadequate: 0.52 (n = 61)
