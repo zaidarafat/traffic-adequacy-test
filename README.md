@@ -2,7 +2,7 @@
 
 Code for the paper
 
-> Z. Arafat and M. Ronkin, "Calibrated Adequacy Testing of Synthetic Aggregated Traffic Volume Series under Long-Range Dependence"
+> Z. Arafat and M. Ronkin, "Calibrated Assessment of the Suitability of Synthetic Network Traffic Series under Long-Range Dependence and Limited Real Data"
 > (manuscript, 2026).
 
 The repository contains the adequacy criteria, the calibrated test, the defect-injection benchmark,
@@ -28,15 +28,17 @@ DoppelGANger with the settings of its paper).
 | `14_get_confirmation.py` | CESNET subnets, GEANT, Abilene, Telecom Italia (confirmation data) | Sec. 4.1 |
 | `22_get_ilager.py` | network traffic of data-center hosts (Ilager et al., UCC 2023; confirmation data) | Sec. 4.1, Suppl. S1.4 |
 | `02_generate.py`, `15_published_generators.py` | train all generators, 3 synthetic series per source | Sec. 4.2 |
-| `20_dgan_long.py` | DoppelGANger with the settings of its paper and whole-horizon generation (DGAN-long) | Sec. 4.2, Table 9 |
-| `06_defect_benchmark.py` | defect-injection benchmark (Table 5, Fig. 5) | Sec. 5.1 |
+| `20_dgan_long.py` | DoppelGANger with the settings of its paper and whole-horizon generation (DGAN-long) | Sec. 4.2, Table 8 |
+| `06_defect_benchmark.py` | defect-injection benchmark (Table 5, Fig. 3) | Sec. 5.1 |
 | `16_benchmark_baselines.py` | baselines on the benchmark with the same null and candidates (Table 6) | Sec. 5.1 |
 | `21_published_equal_null.py` | published metrics on the benchmark with the null size of the proposed test | Sec. 5.1 |
-| `12_real_test.py` | calibrated test on real data with the pooled null (Tables 7-9) | Sec. 5.2, 5.3 |
+| `12_real_test.py` | calibrated test on real data with the pooled null (Tables 7 and 8, Supplementary Tables S3 and S7) | Sec. 5.2, 5.3 |
 | `17_real_baselines.py` | baselines, estimator variants and fluid-queue (QoS) statistics on real data | Sec. 5.3, 5.5, 5.6 |
-| `18_revision_analysis.py` | balanced accuracy of all tests, exchangeability diagnostics, downstream experiment (Table 11), estimator sensitivity (Table 12) | Sec. 5.3, 5.5, 5.6 |
-| `13_horizon_check.py` | empirical check of Proposition 1 (Fig. 7) | Sec. 5.4 |
-| `19_horizon_nonstationary.py` | Proposition 1 on non-stationary series, simulation and real data (Table 10) | Sec. 5.4 |
+| `18_revision_analysis.py` | balanced accuracy of all tests, exchangeability diagnostics, downstream experiment (Table 9), estimator sensitivity (Supplementary Table S5) | Sec. 5.3, 5.5, 5.6 |
+| `23_limited_real_data.py` | the test with pools of 10-500 real sources, full and reduced (H + alpha) criterion sets (Table S8) | Sec. 5.8 |
+| `24_tstr.py` | train on synthetic, test on real: forecasting utility of every generator and its link to the test (Table 10) | Sec. 5.7 |
+| `13_horizon_check.py` | empirical check of Proposition 1 (Fig. 4) | Sec. 5.4 |
+| `19_horizon_nonstationary.py` | Proposition 1 on non-stationary series, simulation and real data (Supplementary Table S4) | Sec. 5.4 |
 | `03_evaluate.py`, `04_followup.py`, `05_published_metrics.py` | first development run (overlapping-window tolerances), kept for transparency | Sec. 4.5, App. A |
 | `results_summary/` | summary tables of every run reported in the paper | |
 
@@ -87,6 +89,12 @@ Data-center hosts (added 15 Dec 2026, same frozen pipeline; `run_ilager_hosts.ba
 
     python 22_get_ilager.py --csv path/to/dataset1_combined.csv
     then the confirmation and revision steps above with DATASET = ilager_hosts
+
+Analyses for the limited-data and training experiments (17 Dec 2026; `run_tstr.bat`):
+
+    python 23_limited_real_data.py
+    python 24_tstr.py --data data/DATASET.npz --workers 3
+    python 24_tstr.py --all
 
 Revision analyses (every dataset; `run_revision.bat`, `run_revision_2.bat`):
 
