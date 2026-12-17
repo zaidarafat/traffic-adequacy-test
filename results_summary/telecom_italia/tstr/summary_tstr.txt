@@ -1,0 +1,29 @@
+telecom_italia: 20 test sources, 100 pool sources for the natural ratio; pool ratio far/near, median {'ridge': 0.996, 'gbt': 1.001}, 95 % quantile {'ridge': 1.041, 'gbt': 1.113}
+
+Per generator (U = error when trained on the candidate / error when trained on the near real block)
+           median_U_ridge  median_U_gbt  inadequate_ridge  inadequate_gbt  inadequate  test_reject
+generator                                                                                         
+REAL-ctrl           1.033         0.988             0.400           0.150       0.550        0.600
+IID                 4.401         5.941             1.000           1.000       1.000        1.000
+SEAS-IID            1.033         1.161             0.400           0.650       0.700        0.567
+SEAS-AR1            1.051         1.267             0.617           0.983       0.983        0.000
+SEAS-fGn            1.022         1.147             0.250           0.667       0.683        0.000
+RGAN                1.051         1.121             0.633           0.550       0.833        0.350
+TVAE                0.998         1.010             0.017           0.017       0.033        0.050
+DDPM                1.181         1.342             0.950           1.000       1.000        0.983
+DeepAR              1.002         1.056             0.033           0.167       0.167        0.000
+DGAN                1.342         3.303             0.967           1.000       1.000        0.750
+DGAN-long           1.466         3.932             1.000           1.000       1.000        0.600
+
+AUC of each test for training inadequacy (either model)
+                  AUC
+proposed        0.820
+marginal        0.663
+discriminative  0.725
+predictive      0.639
+context_fid     0.680
+precision       0.789
+recall          0.608
+authenticity    0.498
+
+P(inadequate | rejected by the test) = 0.933, P(inadequate | accepted) = 0.580
